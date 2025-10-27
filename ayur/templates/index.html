@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Welcome to AyurSutra</h1>
+        <p>Panchakarma Patient Management and Therapy Scheduling Software</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">Register</a>
+        </div>
+    </div>
+</div>
+
+<div class="features">
+    <div class="container">
+        <h2>Our Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Easy Appointment Booking</h3>
+                <p>Schedule your Panchakarma treatments with our expert doctors at your convenience.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Expert Doctors</h3>
+                <p>Our team of experienced Ayurvedic doctors provide personalized treatment plans.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clock"></i>
+                <h3>Time Management</h3>
+                <p>Advanced scheduling system prevents time conflicts between appointments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

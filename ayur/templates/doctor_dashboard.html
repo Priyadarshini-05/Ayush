@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Doctor Dashboard</h2>
+        <p>Doctor ID: {{ session.user_id }}</p>
+    </div>
+
+    <div class="appointments-list">
+        <h3>Your Appointments ({{ appointments|length }})</h3>
+        
+        <!-- Debug info -->
+        <div class="debug-info" style="background: #f5f5f5; padding: 10px; margin-bottom: 20px; border-radius: 5px;">
+            <p><strong>Debug Information:</strong></p>
+            <p>Logged in as: {{ session.name }} ({{ session.user_type }})</p>
+            <p>User ID in session: {{ session.user_id }}</p>
+            <p>Number of appointments found: {{ appointments|length }}</p>
+        </div>
+        
+        {% if appointments %}
+            {% for appointment in appointments %}
+            <div class="appointment-card">
+                <div class="appointment-info">
+                    <p><strong>Appointment ID:</strong> {{ appointment._id }}</p>
+                    <p><strong>Date:</strong> {{ appointment.date }}</p>
+                    <p><strong>Time:</strong> {{ appointment.time }}</p>
+                    <p><strong>Patient:</strong> {{ appointment.patient_name }}</p>
+                    <p><strong>Treatment:</strong> {{ appointment.treatment_type }}</p>
+                    <p><strong>Status:</strong> <span class="status-{{ appointment.status }}">{{ appointment.status }}</span></p>
+                    {% if appointment.notes %}
+                    <p><strong>Notes:</strong> {{ appointment.notes }}</p>
+                    {% endif %}
+                </div>
+                <div class="appointment-actions">
+                    {% if appointment.status == 'pending' %}
+                        <a href="{{ url_for('confirm_appointment', appointment_id=appointment._id) }}" class="btn btn-success">Confirm</a>
+                        <a href="{{ url_for('cancel_appointment', appointment_id=appointment._id) }}" class="btn btn-danger">Reject</a>
+                    {% elif appointment.status == 'confirmed' %}
+                        <a href="{{ url_for('cancel_appointment', appointment_id=appointment._id) }}" class="btn btn-danger">Cancel</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>You don't have any appointments yet.</p>
+            <div class="help-info">
+                <p><strong>If you should have appointments but don't see them:</strong></p>
+                <ol>
+                    <li>Make sure patients are booking appointments with you specifically</li>
+                    <li>Check that the doctor ID in appointments matches your ID: {{ session.user_id }}</li>
+                    <li>Try creating a test appointment using the patient booking form</li>
+                </ol>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

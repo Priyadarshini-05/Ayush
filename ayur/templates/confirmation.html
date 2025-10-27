@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-card">
+        <div class="confirmation-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Appointment Request Submitted Successfully!</h2>
+        <p>Your appointment request has been received and is pending confirmation from the doctor.</p>
+        
+        <div class="appointment-details">
+            <h3>Appointment Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Doctor:</span>
+                <span class="detail-value">Dr. {{ doctor_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Date:</span>
+                <span class="detail-value">{{ appointment_date }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Time:</span>
+                <span class="detail-value">{{ appointment_time }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Treatment:</span>
+                <span class="detail-value">{{ treatment_type }}</span>
+            </div>
+            {% if notes %}
+            <div class="detail-row">
+                <span class="detail-label">Notes:</span>
+                <span class="detail-value">{{ notes }}</span>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="confirmation-actions">
+            <a href="{{ url_for('patient_dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+            <a href="{{ url_for('booking') }}" class="btn btn-secondary">Book Another Appointment</a>
+        </div>
+        
+        <div class="confirmation-note">
+            <p><strong>Note:</strong> You will receive a notification once the doctor confirms your appointment.
+            You can view the status of your appointment in your dashboard.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

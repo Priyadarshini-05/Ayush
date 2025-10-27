@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="debug-container">
+    <h2>Doctor Debug Information</h2>
+    
+    <div class="debug-section">
+        <h3>Current Doctor</h3>
+        <pre>{{ debug_info.doctor|tojson(indent=2) }}</pre>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Appointments for This Doctor</h3>
+        <p>Doctor ID in session: {{ debug_info.doctor_id_in_session }}</p>
+        <p>Number of appointments found: {{ debug_info.doctor_appointments_count }}</p>
+        
+        <h4>Appointments Details:</h4>
+        <pre>{{ debug_info.doctor_appointments|tojson(indent=2) }}</pre>
+    </div>
+    
+    <div class="debug-section">
+        <h3>All Appointments in System</h3>
+        <p>Total appointments: {{ debug_info.all_appointments_count }}</p>
+    </div>
+    
+    <div class="debug-section">
+        <h3>All Doctors in System</h3>
+        <p>Total doctors: {{ debug_info.all_doctors_count }}</p>
+        <pre>{{ debug_info.all_doctors|tojson(indent=2) }}</pre>
+    </div>
+</div>
+{% endblock %}
